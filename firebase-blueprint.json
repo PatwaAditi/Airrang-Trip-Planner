@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "Room": {
+      "title": "Hotel Room",
+      "description": "Represents a room available for booking",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the room" },
+        "price": { "type": "number", "description": "Price per night in INR" },
+        "image": { "type": "string", "description": "URL to the room image" },
+        "description": { "type": "string", "description": "Detailed description" },
+        "amenities": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["name", "price", "image"]
+    },
+    "Booking": {
+      "title": "Room Booking",
+      "description": "Represents a booking made by a user",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "description": "ID of the booked room" },
+        "roomName": { "type": "string", "description": "Name of the booked room" },
+        "userId": { "type": "string", "description": "UID of the user who booked" },
+        "userName": { "type": "string", "description": "Name of the user" },
+        "checkIn": { "type": "string", "format": "date", "description": "Check-in date" },
+        "checkOut": { "type": "string", "format": "date", "description": "Check-out date" },
+        "guests": { "type": "number", "description": "Number of guests" },
+        "totalPrice": { "type": "number", "description": "Total price of the booking" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "userId", "checkIn", "checkOut", "totalPrice"]
+    },
+    "User": {
+      "title": "User Profile",
+      "description": "Extended user information",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "displayName": { "type": "string" }
+      }
+    },
+    "MenuItem": {
+      "title": "Restaurant Menu Item",
+      "description": "An item on the restaurant menu",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "image": { "type": "string" }
+      },
+      "required": ["name", "price", "category"]
+    }
+  },
+  "firestore": {
+    "/rooms": {
+      "schema": "Room",
+      "description": "Collection of available hotel rooms"
+    },
+    "/bookings": {
+      "schema": "Booking",
+      "description": "Collection of user bookings"
+    },
+    "/users": {
+      "schema": "User",
+      "description": "User profiles and roles"
+    },
+    "/menu": {
+      "schema": "MenuItem",
+      "description": "Restaurant menu items"
+    }
+  }
+}

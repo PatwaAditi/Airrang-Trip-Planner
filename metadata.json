@@ -1,0 +1,5 @@
+{
+  "name": "Airrang Vacation Planner",
+  "description": "A comprehensive vacation planning platform with travel suggestions, flight search, hotel comparison, dining discovery, map integration, weather forecasts, and itinerary planning.",
+  "requestFramePermissions": ["geolocation"]
+}
